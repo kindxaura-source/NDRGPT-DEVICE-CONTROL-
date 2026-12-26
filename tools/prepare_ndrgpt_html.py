@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch the deployed NDRGPT web app and remove provider secrets before APK bundling."""
+"""Fetch the deployed NDRGPT web app and remove all embedded API key values before APK bundling."""
 from pathlib import Path
 from urllib.request import Request, urlopen
 import re
@@ -29,16 +29,24 @@ html, news_count = re.subn(
     html,
     count=1,
 )
+html, firebase_count = re.subn(
+    r"(apiKey\s*:\s*)['\"][^'\"]*['\"]",
+    r'\1"PASTE_FIREBASE_API_KEY_HERE"',
+    html,
+    count=1,
+)
 
 if gemini_count != 1:
     raise SystemExit("Expected GEMINI_API_KEYS block was not found; refusing to bundle an unverified page.")
 if news_count != 1:
     raise SystemExit("Expected NEWSDATA_API_KEY assignment was not found; refusing to bundle an unverified page.")
+if firebase_count != 1:
+    raise SystemExit("Expected Firebase apiKey field was not found; refusing to bundle an unverified page.")
 
-if re.search(r"AQ\.[A-Za-z0-9_-]{20,}|pub_[A-Za-z0-9]{15,}", html):
-    raise SystemExit("A provider API key pattern remains in the HTML; refusing to bundle.")
+if re.search(r"AIza[0-9A-Za-z_-]{20,}|AQ\.[A-Za-z0-9_-]{20,}|pub_[A-Za-z0-9]{15,}", html):
+    raise SystemExit("A hard-coded API key pattern remains in the HTML; refusing to bundle.")
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(html, encoding="utf-8")
-print(f"Prepared {OUT} ({len(html)} chars); Gemini keys removed, NewsData key removed.")
-print("Firebase web apiKey is retained because it is public client configuration required for Firebase sign-in; it is not a server secret.")
+print(f"Prepared {OUT} ({len(html)} chars); Gemini, NewsData, and Firebase API key values removed/replaced.")
+print("Firebase sign-in and cloud AI/news calls require the owner to add the corresponding keys locally after download.")
