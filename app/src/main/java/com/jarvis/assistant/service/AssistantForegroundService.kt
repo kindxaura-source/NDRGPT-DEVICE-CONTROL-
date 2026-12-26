@@ -229,7 +229,7 @@ class AssistantForegroundService : Service() {
      */
     private fun startForegroundSafely(): Boolean {
         return try {
-            val n = buildNotification("NDRGPT online — say Hey Nayandeep")
+            val n = buildNotification("NDRGPT online — custom Hey Nayandeep wake model pending")
             if (Build.VERSION.SDK_INT >= 30) {
                 startForeground(
                     NOTIF_ID, n,
