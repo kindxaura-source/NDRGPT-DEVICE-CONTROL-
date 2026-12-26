@@ -24,9 +24,9 @@ import com.jarvis.assistant.brain.BrainState
 import com.jarvis.assistant.security.UnlockHelper
 import com.jarvis.assistant.service.AssistantForegroundService
 import com.jarvis.assistant.ui.HudState
-import com.jarvis.assistant.ui.compose.JarvisHudActions
-import com.jarvis.assistant.ui.compose.JarvisHudScreen
-import com.jarvis.assistant.ui.compose.JarvisHudUiState
+import com.jarvis.assistant.ui.compose.NDRGPTHudActions
+import com.jarvis.assistant.ui.compose.NDRGPTHudScreen
+import com.jarvis.assistant.ui.compose.NDRGPTHudUiState
 import com.jarvis.assistant.util.LocationHelper
 import com.jarvis.assistant.util.NetworkStatusManager
 import com.jarvis.assistant.util.PerformanceMonitor
@@ -55,7 +55,7 @@ class MainActivity : AppCompatActivity(),
 
     private val activityScope = CoroutineScope(Dispatchers.Main)
 
-    private var uiState by mutableStateOf(JarvisHudUiState())
+    private var uiState by mutableStateOf(NDRGPTHudUiState())
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -112,9 +112,9 @@ class MainActivity : AppCompatActivity(),
         settings.getFirstLaunchTime()
 
         setContent {
-            JarvisHudScreen(
+            NDRGPTHudScreen(
                 ui = uiState,
-                actions = JarvisHudActions(
+                actions = NDRGPTHudActions(
                     onTalk = { ensureListening() },
                     onReactorTap = { ensureListening() },
                     onChat = {
@@ -239,11 +239,11 @@ class MainActivity : AppCompatActivity(),
         perfHandler.postDelayed({
             if (isFinishing || isDestroyed) return@postDelayed
             AlertDialog.Builder(this)
-                .setTitle("Let JARVIS open apps for you")
+                .setTitle("Let NDRGPT open apps for you")
                 .setMessage(
-                    "Android can block app launches while JARVIS is in the background, " +
+                    "Android can block app launches while NDRGPT is in the background, " +
                         "so \"open YouTube\" may answer without anything opening.\n\n" +
-                        "Allow \"Display over other apps\" (or enable the JARVIS " +
+                        "Allow \"Display over other apps\" (or enable the NDRGPT " +
                         "accessibility service in Settings) to fix this."
                 )
                 .setPositiveButton("Open settings") { _, _ ->
@@ -258,7 +258,7 @@ class MainActivity : AppCompatActivity(),
                     } catch (_: Exception) {
                         Toast.makeText(
                             this,
-                            "Allow \"Display over other apps\" for Jarvis in system settings.",
+                            "Allow \"Display over other apps\" for NDRGPT in system settings.",
                             Toast.LENGTH_LONG
                         ).show()
                     }
@@ -425,7 +425,7 @@ class MainActivity : AppCompatActivity(),
     private fun showFeedbackPrompt() {
         if (isFinishing || settings.hasGivenFeedback()) return
         AlertDialog.Builder(this)
-            .setTitle("Enjoying Jarvis so far?")
+            .setTitle("Enjoying NDRGPT so far?")
             .setMessage("We'd love a quick bit of feedback — takes less than a minute and goes straight to the developer.")
             .setPositiveButton("Give Feedback") { _, _ ->
                 startActivity(Intent(this, com.jarvis.assistant.settings.FeedbackActivity::class.java))
