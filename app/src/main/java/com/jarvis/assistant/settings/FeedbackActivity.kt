@@ -79,7 +79,7 @@ class FeedbackActivity : AppCompatActivity() {
                     typeface = Typeface.DEFAULT_BOLD
                 })
                 addView(TextView(this@FeedbackActivity).apply {
-                    text = "J.A.R.V.I.S · tell us how it's going"
+                    text = "NDRGPT · tell us how it's going"
                     setTextColor(Color.parseColor("#66FFFFFF"))
                     textSize = 11.5f
                     setPadding(0, 8, 0, 0)
