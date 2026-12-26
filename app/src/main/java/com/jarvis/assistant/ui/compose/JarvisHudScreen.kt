@@ -183,20 +183,14 @@ private fun LegacyHubScreen(
             ) {
                 Column {
                     Text(
-                        "J.A.R.V.I.S",
+                        "NDRGPT",
                         color = Cyan,
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold,
                         fontFamily = FontFamily.Monospace,
                         letterSpacing = 3.sp
                     )
-                    Text(
-                        "Just A Rether Very Intelligent System",
-                        color = CyanDim,
-                        fontSize = 10.sp,
-                        fontFamily = FontFamily.Monospace
-                    )
-                }
+}
                 Column(horizontalAlignment = Alignment.End) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(
@@ -281,7 +275,7 @@ private fun LegacyHubScreen(
 
             Spacer(Modifier.weight(1f))
             Text(
-                "Developer Naveen Khatri | J.A.R.V.I.S",
+                "Nayandeep Roy     N.D.R.G.P.T",
                 color = CyanDim,
                 fontSize = 10.sp,
                 fontFamily = FontFamily.Monospace,
@@ -306,7 +300,7 @@ private fun HubHeader(subtitle: String) {
     ) {
         Column {
             Text(
-                "J.A.R.V.I.S",
+                "NDRGPT",
                 color = CyanBright,
                 fontSize = 20.sp,
                 fontFamily = FontFamily.Monospace,
@@ -314,7 +308,7 @@ private fun HubHeader(subtitle: String) {
                 letterSpacing = 2.sp
             )
             Text(
-                "Just A Rether Very Intelligent System",
+                "",
                 color = CyanDim,
                 fontSize = 9.sp,
                 fontFamily = FontFamily.Monospace
@@ -1024,7 +1018,7 @@ private fun JarvisAiHeader(onSettings: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    "JARVIS AI",
+                    "NDRGPT AI",
                     color = NavyBlue,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
@@ -1211,7 +1205,7 @@ private fun OnlineStatusBar(label: String, detail: String) {
     ) {
         Column {
             Text(
-                "JARVIS ONLINE",
+                "NDRGPT ONLINE",
                 color = NavyBlue,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
@@ -1569,7 +1563,7 @@ private fun StarkHeader(
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "J.A.R.V.I.S",
+                        "NDRGPT",
                         color = Cyan,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
@@ -2364,7 +2358,7 @@ private fun ResponseBar(text: String) {
         Spacer(Modifier.width(6.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                "▸ JARVIS RESPONSE",
+                "▸ NDRGPT RESPONSE",
                 color = AmberDim,
                 fontSize = 6.sp,
                 fontFamily = FontFamily.Monospace,
@@ -2552,7 +2546,7 @@ fun JarvisHudScreen(
                 SiriAskBar(ui.hudState, palette, actions.onTalk)
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    "Naveen Khatri  ·  J.A.R.V.I.S",
+                    "Nayandeep Roy     N.D.R.G.P.T",
                     color = Color.White.copy(alpha = 0.45f),
                     fontSize = 10.sp,
                     letterSpacing = 1.6.sp,
@@ -2590,7 +2584,7 @@ private fun SiriTopBar(
     ) {
         Column(Modifier.weight(1f)) {
             Text(
-                "JARVIS",
+                "NDRGPT",
                 color = Color.White.copy(alpha = 0.92f),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -2790,7 +2784,7 @@ private fun SiriOrb(state: HudState, onClick: () -> Unit, modifier: Modifier = M
         modifier
             .scale(pressScale)
             .clip(CircleShape)
-            .semantics { contentDescription = "Talk to JARVIS" }
+            .semantics { contentDescription = "Talk to NDRGPT" }
             .clickable(
                 interactionSource = interaction,
                 indication = null,
@@ -2918,7 +2912,7 @@ private fun SiriResponseText(response: String) {
         contentAlignment = Alignment.Center
     ) {
         Text(
-            if (hasText) text else "Try “brief me”, “open WhatsApp”, or “battery status”.",
+            if (hasText) text else "",
             color = if (hasText) Color.White.copy(alpha = 0.88f) else Color.White.copy(alpha = 0.55f),
             fontSize = if (hasText) 15.sp else 13.sp,
             lineHeight = if (hasText) 21.sp else 18.sp,
@@ -3008,7 +3002,7 @@ private fun SiriModulesSheet(
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        "Everything JARVIS can do",
+                        "Everything NDRGPT can do",
                         color = Color.White.copy(alpha = 0.55f),
                         fontSize = 12.sp,
                         fontFamily = FontFamily.SansSerif
@@ -3101,7 +3095,7 @@ private fun SiriAskBar(state: HudState, palette: SiriPalette, onClick: () -> Uni
                 )
             )
             .border(1.dp, Color.White.copy(alpha = 0.14f), shape)
-            .clickable(role = Role.Button, onClickLabel = "Ask JARVIS", onClick = onClick)
+            .clickable(role = Role.Button, onClickLabel = "Ask NDRGPT", onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -3125,7 +3119,7 @@ private fun SiriAskBar(state: HudState, palette: SiriPalette, onClick: () -> Uni
                 HudState.LISTENING -> "Listening…"
                 HudState.THINKING, HudState.EXECUTING -> "Thinking…"
                 HudState.SPEAKING -> "Speaking…"
-                else -> "Ask JARVIS"
+                else -> "Ask NDRGPT"
             },
             color = Color.White.copy(alpha = 0.86f),
             fontSize = 15.sp,
