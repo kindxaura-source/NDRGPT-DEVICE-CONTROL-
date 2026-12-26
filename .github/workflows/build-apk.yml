@@ -1,4 +1,5 @@
 name: Build NDRGPT APK
+# Rebuild after replacing visible JARVIS branding and stripping all bundled API key values.
 
 on:
   push:
