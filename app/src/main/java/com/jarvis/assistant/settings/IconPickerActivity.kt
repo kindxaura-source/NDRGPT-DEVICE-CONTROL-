@@ -77,7 +77,7 @@ class IconPickerActivity : AppCompatActivity() {
                     typeface = Typeface.DEFAULT_BOLD
                 })
                 addView(TextView(this@IconPickerActivity).apply {
-                    text = "J.A.R.V.I.S · choose your launcher icon"
+                    text = "NDRGPT · choose your launcher icon"
                     setTextColor(Color.parseColor("#99FFFFFF"))
                     textSize = 11.5f
                     setPadding(0, dp(3), 0, 0)

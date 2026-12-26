@@ -22,7 +22,7 @@ import java.util.Locale
 
 /**
  * Two-step calibration: (1) measure background noise / normal talking, (2) measure the
- * user's real "Hey Jarvis". The wake threshold is then set between the two.
+ * user's real "Hey Nayandeep". The wake threshold is then set between the two.
  */
 class WakeCalibrationActivity : AppCompatActivity() {
 
@@ -98,7 +98,7 @@ class WakeCalibrationActivity : AppCompatActivity() {
         }
         root.addView(text("Wake Word Calibration", 21f, hudText, true))
         root.addView(text(
-            "Two quick tests so Jarvis learns YOUR voice vs. background noise. " +
+            "Two quick tests so NDRGPT learns YOUR voice vs. background noise. " +
                 "Wake word is paused while this screen is open.",
             12.5f, hudTextDim
         ))
@@ -107,7 +107,7 @@ class WakeCalibrationActivity : AppCompatActivity() {
             (layoutParams as LinearLayout.LayoutParams).topMargin = dp(26)
         })
         root.addView(text(
-            "Stay normal for 8 seconds: talk, TV, fan — anything EXCEPT saying \"Hey Jarvis\".",
+            "Stay normal for 8 seconds: talk, TV, fan — anything EXCEPT saying \"Hey Nayandeep\".",
             12.5f, hudTextDim
         ))
         stepNoise = button("START NOISE TEST (8 s)") { runStep(true) }
@@ -119,7 +119,7 @@ class WakeCalibrationActivity : AppCompatActivity() {
             (layoutParams as LinearLayout.LayoutParams).topMargin = dp(26)
         })
         root.addView(text(
-            "Press start, then say \"Hey Jarvis\" 3 times with short pauses, like you normally would.",
+            "Press start, then say \"Hey Nayandeep\" 3 times with short pauses, like you normally would.",
             12.5f, hudTextDim
         ))
         stepVoice = button("START VOICE TEST (10 s)") { runStep(false) }
@@ -153,7 +153,7 @@ class WakeCalibrationActivity : AppCompatActivity() {
         target.text = "Starting microphone…"
         // Small delay so the service has released the mic first.
         handler.postDelayed({
-            target.text = if (isNoise) "Listening… stay normal (8 s)" else "Listening… say \"Hey Jarvis\" now (10 s)"
+            target.text = if (isNoise) "Listening… stay normal (8 s)" else "Listening… say \"Hey Nayandeep\" now (10 s)"
             calibrator.measure(if (isNoise) 8000L else 10000L) { peak, events, error ->
                 busy = false
                 stepNoise.isEnabled = true

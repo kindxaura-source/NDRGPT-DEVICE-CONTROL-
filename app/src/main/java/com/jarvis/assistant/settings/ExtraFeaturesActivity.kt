@@ -157,7 +157,7 @@ class ExtraFeaturesActivity : AppCompatActivity() {
                     typeface = Typeface.DEFAULT_BOLD
                 })
                 addView(TextView(this@ExtraFeaturesActivity).apply {
-                    text = "J.A.R.V.I.S · voice lock & app lock"
+                    text = "NDRGPT · voice lock & app lock"
                     setTextColor(Color.parseColor("#99FFFFFF"))
                     textSize = 11.5f
                     setPadding(0, 8, 0, 0)
@@ -208,7 +208,7 @@ class ExtraFeaturesActivity : AppCompatActivity() {
         })
 
         root.addView(sectionCard {
-            addView(sectionTitle("Jarvis App Lock", R.drawable.ic_lock))
+            addView(sectionTitle("NDRGPT App Lock", R.drawable.ic_lock))
             addView(bodyText(
                 "PIN protects apps you lock by voice (\"lock WhatsApp\"). " +
                 "Stored as a hash only — not your phone lock screen PIN."
@@ -220,7 +220,7 @@ class ExtraFeaturesActivity : AppCompatActivity() {
             addView(pinStatus)
             addView(hudButton("SET PASSWORD") {
                 showGlassInputDialog(
-                    title = "Jarvis App Password",
+                    title = "NDRGPT App Password",
                     message = "Min 4 characters. Stored as hash only.",
                     hint = "Password",
                     password = true,
@@ -266,7 +266,7 @@ class ExtraFeaturesActivity : AppCompatActivity() {
                 "Android no longer allows regular apps to set or change your device's lock " +
                 "screen PIN/pattern directly (a security restriction since Android 8) — only " +
                 "this shortcut into system settings is possible. For an in-app lock instead, " +
-                "use \"lock [app name]\" by voice, which is Jarvis's own PIN-gated app lock."
+                "use \"lock [app name]\" by voice, which is NDRGPT's own PIN-gated app lock."
             ))
             addView(hudButton("OPEN LOCK SCREEN SETTINGS") {
                 try {
@@ -318,7 +318,7 @@ class ExtraFeaturesActivity : AppCompatActivity() {
 
     private fun showJarvisPinDialog(pinStatus: TextView) {
         showGlassInputDialog(
-            title = "Jarvis App PIN",
+            title = "NDRGPT App PIN",
             message = "Min 4 digits. Hash only — not phone lock PIN.",
             hint = "••••",
             password = false,

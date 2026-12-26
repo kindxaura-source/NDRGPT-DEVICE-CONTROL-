@@ -229,7 +229,7 @@ class AssistantForegroundService : Service() {
      */
     private fun startForegroundSafely(): Boolean {
         return try {
-            val n = buildNotification("J.A.R.V.I.S. online — say Hey Jarvis")
+            val n = buildNotification("NDRGPT online — custom Hey Nayandeep wake model pending")
             if (Build.VERSION.SDK_INT >= 30) {
                 startForeground(
                     NOTIF_ID, n,
@@ -244,7 +244,7 @@ class AssistantForegroundService : Service() {
             try {
                 com.jarvis.assistant.util.SettingsManager(this).setWakeStatus(
                     "Service could not start (" + e.javaClass.simpleName +
-                        ") — allow the Microphone permission for Jarvis"
+                        ") — allow the Microphone permission for NDRGPT"
                 )
             } catch (_: Exception) {}
             false
@@ -267,8 +267,8 @@ class AssistantForegroundService : Service() {
 
     /**
      * Pure on-device keyword spotting only.
-     * - OpenWakeWord: "Hey Jarvis"
-     * - Porcupine:    "Jarvis" (if AccessKey present)
+     * - OpenWakeWord: legacy on-device wake model (custom Hey Nayandeep model pending)
+     * - Porcupine: legacy built-in keyword model (custom Hey Nayandeep model pending)
      * NO continuous Google STT in background.
      * On detection → startListeningCycle() (one-shot command listen).
      */
@@ -298,7 +298,7 @@ class AssistantForegroundService : Service() {
         ) {
             android.util.Log.w("JarvisService", "RECORD_AUDIO missing — wake cannot arm")
             sm.setWakeStatus("Microphone permission missing — allow it in Android app settings")
-            updateNotification("Mic permission needed — open Jarvis")
+            updateNotification("Mic permission needed — open NDRGPT")
             return
         }
         if (!sm.getBackgroundListen() && !sm.getWakeWordEnabled()) {
@@ -341,19 +341,18 @@ class AssistantForegroundService : Service() {
             }
         }
 
-        // 1) Prefer OpenWakeWord (free, offline, "Hey Jarvis")
+        // 1) Prefer OpenWakeWord (free, offline, "Hey Nayandeep")
         try {
             if (openWake == null) {
                 openWake = com.jarvis.assistant.voice.OpenWakeWordEngine(this)
             }
             val started = openWake?.start(onWake, sm.getWakeThreshold()) == true
             if (started) {
-                android.util.Log.i("JarvisService", "OpenWakeWord armed — say \"Hey Jarvis\"")
+                android.util.Log.i("JarvisService", "Legacy OpenWakeWord model armed; custom Hey Nayandeep model pending")
                 sm.setWakeStatus(
-                    "ARMED — say \"Hey Jarvis\" (since " + wakeStamp() +
-                        ", threshold " + sm.getWakeThreshold() + ")"
+                    "Legacy wake model armed; custom Hey Nayandeep model pending (since " + wakeStamp() + ")"
                 )
-                updateNotification("J.A.R.V.I.S. online — say Hey Jarvis")
+                updateNotification("NDRGPT online — custom Hey Nayandeep wake model pending")
                 return
             }
             android.util.Log.w("JarvisService", "OpenWakeWord failed to start")
@@ -363,7 +362,7 @@ class AssistantForegroundService : Service() {
             sm.setWakeStatus("OpenWakeWord error: " + t.javaClass.simpleName)
         }
 
-        // 2) Fallback: Porcupine (needs AccessKey, built-in "JARVIS")
+        // 2) Fallback: legacy Porcupine keyword model (custom Hey Nayandeep model pending)
         try {
             if (porcupine.isAvailable) {
                 val started = porcupine.start(
@@ -373,9 +372,9 @@ class AssistantForegroundService : Service() {
                     }
                 )
                 if (started) {
-                    android.util.Log.i("JarvisService", "Porcupine armed — say \"Jarvis\"")
-                    sm.setWakeStatus("ARMED (Porcupine) — say \"Jarvis\" since " + wakeStamp())
-                    updateNotification("J.A.R.V.I.S. online — say Jarvis")
+                    android.util.Log.i("JarvisService", "Legacy Porcupine model armed; custom Hey Nayandeep model pending")
+                    sm.setWakeStatus("Legacy Porcupine model armed; custom Hey Nayandeep model pending")
+                    updateNotification("NDRGPT online — custom Hey Nayandeep wake model pending")
                     return
                 }
             } else {
@@ -386,7 +385,7 @@ class AssistantForegroundService : Service() {
         }
 
         // 3) Optional Google STT fallback. This is slower and uses more battery than
-        // OpenWakeWord, but it keeps "Hey Jarvis" working on devices where the ONNX
+        // OpenWakeWord, but it keeps "Hey Nayandeep" working on devices where the ONNX
         // model/native library cannot load. Can be disabled in Settings → Wake Word.
         if (sm.getSttContinuousWake()) {
             try {
@@ -410,9 +409,9 @@ class AssistantForegroundService : Service() {
                         }
                     }
                 }
-                android.util.Log.i("JarvisService", "STT fallback armed — say \"Hey Jarvis\"")
-                sm.setWakeStatus("ARMED (Google STT fallback) — say \"Hey Jarvis\"")
-                updateNotification("J.A.R.V.I.S. online — say Hey Jarvis")
+                android.util.Log.i("JarvisService", "STT fallback armed — say \"Hey Nayandeep\"")
+                sm.setWakeStatus("ARMED (Google STT fallback) — say \"Hey Nayandeep\"")
+                updateNotification("NDRGPT online — say Hey Nayandeep")
                 return
             } catch (t: Throwable) {
                 android.util.Log.e("JarvisService", "STT wake fallback failed: ${t.message}")
@@ -424,7 +423,7 @@ class AssistantForegroundService : Service() {
             "JarvisService",
             "No wake engine available. Use notification Listen button or widget."
         )
-        updateNotification("J.A.R.V.I.S. online — tap Listen (wake engines offline)")
+        updateNotification("NDRGPT online — tap Listen (wake engines offline)")
         sm.setWakeStatus(
             "No wake engine running" +
                 (openWake?.lastError?.let { " — $it" } ?: "") + ". Tap Listen to talk."
@@ -478,7 +477,7 @@ class AssistantForegroundService : Service() {
 
     /**
      * Arm the wake engine only once TTS has gone quiet, so the reply audio can never
-     * be picked up as a fresh "Hey Jarvis". Overlapping requests collapse into one
+     * be picked up as a fresh "Hey Nayandeep". Overlapping requests collapse into one
      * pending arm via [resumeWakeRunnable].
      */
     private fun scheduleWakeArm(
@@ -496,7 +495,7 @@ class AssistantForegroundService : Service() {
                     return
                 }
                 // TTS just went quiet during this arm request — wait a moment longer so
-                // the speaker tail / room echo cannot be mistaken for "Hey Jarvis".
+                // the speaker tail / room echo cannot be mistaken for "Hey Nayandeep".
                 if (!echoGraceApplied && quietAttempt > 0) {
                     scheduleWakeArm(ECHO_GRACE_MS, quietAttempt, echoGraceApplied = true)
                     return
@@ -519,7 +518,7 @@ class AssistantForegroundService : Service() {
                         }
                         try {
                             startWakeWordListening()
-                            android.util.Log.i("JarvisService", "Hey Jarvis wake armed")
+                            android.util.Log.i("JarvisService", "Hey Nayandeep wake armed")
                         } catch (e: Exception) {
                             android.util.Log.w("JarvisService", "resume wake: " + e.message)
                         } finally {
@@ -542,7 +541,7 @@ class AssistantForegroundService : Service() {
 
     /**
      * Siri-style: after answering, keep a short follow-up window so the user can
-     * speak the next command without saying "Hey Jarvis" again.
+     * speak the next command without saying "Hey Nayandeep" again.
      */
     private fun startFollowUpListen() {
         mainHandler.postDelayed({
@@ -751,8 +750,8 @@ class AssistantForegroundService : Service() {
     private fun handleUserSpeech(speech: String) {
         // Strip leading wake phrases if user repeated them with the command
         val cleaned = speech
-            .replace(Regex("""^(hey|hi|hello|ok|okay|wake\s*up)\s+jarvis[,.\s]*""", RegexOption.IGNORE_CASE), "")
-            .replace(Regex("""^jarvis[,.\s]+""", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("""^(hey|hi|hello|ok|okay|wake\s*up)\s+(jarvis|nayandeep)[,.\s]*""", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("""^(jarvis|nayandeep)[,.\s]+""", RegexOption.IGNORE_CASE), "")
             .trim()
             .ifBlank { speech.trim() }
 
@@ -816,7 +815,7 @@ class AssistantForegroundService : Service() {
             append(mem)
             append("\n\nCurrent user utterance: ")
             append(currentSpeech)
-            append("\nRespond as JARVIS: anticipate needs, be precise, stay in character.")
+            append("\nRespond as NDRGPT: anticipate needs, be precise, stay in character.")
         }
     }
 
@@ -1100,7 +1099,7 @@ class AssistantForegroundService : Service() {
 
         if (!FileFinder.hasStorageAccess()) {
             return "I need storage access to read files, sir. Please grant \"All files access\" " +
-                "for Jarvis in Settings, then try again."
+                "for NDRGPT in Settings, then try again."
         }
         if (!networkStatus.isOnline()) {
             return "I found that you mean a file, sir, but reading it needs the cloud brain and I'm offline right now."
@@ -1222,7 +1221,7 @@ class AssistantForegroundService : Service() {
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
-                CHANNEL_ID, "Jarvis Assistant", NotificationManager.IMPORTANCE_DEFAULT
+                CHANNEL_ID, "NDRGPT Assistant", NotificationManager.IMPORTANCE_DEFAULT
             )
             getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
         }
@@ -1271,7 +1270,7 @@ class AssistantForegroundService : Service() {
             this, 2, openApp, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("J.A.R.V.I.S")
+            .setContentTitle("NDRGPT")
             .setContentText(text.ifBlank { "Standing by · tap Listen" })
             .setSmallIcon(R.drawable.ic_mic)
             .setColor(0xFF38D6FF.toInt())

@@ -83,7 +83,7 @@ fun SystemCoreScreen(onBack: () -> Unit) {
             am.getMemoryInfo(mi)
             val headroom = mi.availMem / (1024 * 1024)
             diag = buildString {
-                appendLine("[SYS_OK] JARVIS NEURAL BUS ONLINE")
+                appendLine("[SYS_OK] NDRGPT NEURAL BUS ONLINE")
                 appendLine("[POWER] ARC REACTOR $volt NOMINAL")
                 appendLine("[MEM] HEADROOM: ${headroom} MB")
                 appendLine("[COMMS] IP UPLINK: $ip · $net")
@@ -185,7 +185,7 @@ fun SystemCoreScreen(onBack: () -> Unit) {
 
         Spacer(Modifier.height(16.dp))
         Text(
-            "—  J.A.R.V.I.S  ·  SYSTEM DIAGNOSTICS  —",
+            "—  NDRGPT  ·  SYSTEM DIAGNOSTICS  —",
             color = JColors.Muted,
             fontSize = 10.sp,
             fontFamily = FontFamily.SansSerif,

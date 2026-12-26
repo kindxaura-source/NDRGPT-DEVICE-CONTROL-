@@ -187,7 +187,7 @@ class JarvisNotificationListener : NotificationListenerService() {
             return if (inst != null) {
                 inst.summarizeActive(limit, appFilter)
             } else {
-                "Notification access is off, sir. Enable Jarvis under Settings → Notification access."
+                "Notification access is off, sir. Enable NDRGPT under Settings → Notification access."
             }
         }
     }

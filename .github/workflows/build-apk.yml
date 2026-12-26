@@ -1,5 +1,5 @@
-name: Build APK
-# Trigger a build for the merged NDRGPT branding changes
+name: Build NDRGPT APK
+# Rebuild after replacing visible JARVIS branding and stripping all bundled API key values.
 
 on:
   push:
@@ -25,7 +25,6 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      # Do NOT request obsolete package "tools"
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
@@ -40,59 +39,46 @@ jobs:
             "platform-tools"
           yes | sdkmanager --licenses >/dev/null || true
 
+      - name: Prepare NDRGPT HTML asset (secrets removed)
+        run: python3 tools/prepare_ndrgpt_html.py
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      # Prints only key lengths and provider error codes — never the key itself.
-      # If Jarvis says "cloud unavailable", this step tells us whether the secret is
-      # empty, invalid, rate-limited, or the model name has been retired.
-      - name: Verify Groq API key
-        env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: |
-          echo "groq key length: ${#GROQ_API_KEY}"
+      # No provider API secrets are passed into BuildConfig or packaged into the APK.
+      - name: Build Debug and Release APKs
+        run: ./gradlew assembleDebug assembleRelease --stacktrace
 
-          if [ -n "$GROQ_API_KEY" ]; then
-            gcode=$(curl -s -o /tmp/groq.json -w '%{http_code}' \
-              https://api.groq.com/openai/v1/models \
-              -H "Authorization: Bearer $GROQ_API_KEY")
-            echo "groq models HTTP $gcode"
-            jq -r '.data[]?.id' /tmp/groq.json 2>/dev/null | head -30 || head -c 400 /tmp/groq.json
-          fi
-
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
-        env:
-          OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          PICOVOICE_ACCESS_KEY: ${{ secrets.PICOVOICE_ACCESS_KEY }}
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-
-      - name: Locate APK
+      - name: Locate APKs
         id: apk
         run: |
-          APK=$(find app/build/outputs/apk -name "*.apk" | head -n 1)
-          echo "path=$APK" >> $GITHUB_OUTPUT
-          ls -la "$(dirname "$APK")" || true
+          DEBUG_APK=$(find app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          RELEASE_APK=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          test -n "$DEBUG_APK"
+          test -n "$RELEASE_APK"
+          echo "debug_path=$DEBUG_APK" >> $GITHUB_OUTPUT
+          echo "release_path=$RELEASE_APK" >> $GITHUB_OUTPUT
+          ls -lh "$DEBUG_APK" "$RELEASE_APK"
 
-      - name: Upload APK (artifact)
+      - name: Upload NDRGPT APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Jarvis-APK-${{ github.sha }}
-          path: ${{ steps.apk.outputs.path }}
+          name: NDRGPT-APK-${{ github.sha }}
+          path: |
+            ${{ steps.apk.outputs.debug_path }}
+            ${{ steps.apk.outputs.release_path }}
           retention-days: 14
           if-no-files-found: error
 
-      - name: Publish prerelease
+      - name: Publish NDRGPT prerelease
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: build-${{ github.run_number }}
-          name: "Jarvis AI — build #${{ github.run_number }}"
+          tag_name: ndrgpt-build-${{ github.run_number }}
+          name: "NDRGPT — build #${{ github.run_number }}"
           prerelease: true
           generate_release_notes: true
-          files: ${{ steps.apk.outputs.path }}
-          fail_on_unmatched_files: false
+          files: ${{ steps.apk.outputs.release_path }}
+          fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
