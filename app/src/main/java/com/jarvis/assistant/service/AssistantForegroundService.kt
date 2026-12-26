@@ -229,7 +229,7 @@ class AssistantForegroundService : Service() {
      */
     private fun startForegroundSafely(): Boolean {
         return try {
-            val n = buildNotification("NDRGPT. online — say Hey Nayandeep")
+            val n = buildNotification("NDRGPT online — say Hey Nayandeep")
             if (Build.VERSION.SDK_INT >= 30) {
                 startForeground(
                     NOTIF_ID, n,
@@ -267,8 +267,8 @@ class AssistantForegroundService : Service() {
 
     /**
      * Pure on-device keyword spotting only.
-     * - OpenWakeWord: "Hey Nayandeep"
-     * - Porcupine:    "NDRGPT" (if AccessKey present)
+     * - OpenWakeWord: legacy on-device wake model (custom Hey Nayandeep model pending)
+     * - Porcupine: legacy built-in keyword model (custom Hey Nayandeep model pending)
      * NO continuous Google STT in background.
      * On detection → startListeningCycle() (one-shot command listen).
      */
@@ -353,7 +353,7 @@ class AssistantForegroundService : Service() {
                     "ARMED — say \"Hey Nayandeep\" (since " + wakeStamp() +
                         ", threshold " + sm.getWakeThreshold() + ")"
                 )
-                updateNotification("NDRGPT. online — say Hey Nayandeep")
+                updateNotification("NDRGPT online — custom Hey Nayandeep wake model pending")
                 return
             }
             android.util.Log.w("JarvisService", "OpenWakeWord failed to start")
@@ -375,7 +375,7 @@ class AssistantForegroundService : Service() {
                 if (started) {
                     android.util.Log.i("JarvisService", "Porcupine armed — say \"NDRGPT\"")
                     sm.setWakeStatus("ARMED (Porcupine) — say \"NDRGPT\" since " + wakeStamp())
-                    updateNotification("NDRGPT. online — say NDRGPT")
+                    updateNotification("NDRGPT online — custom Hey Nayandeep wake model pending")
                     return
                 }
             } else {
@@ -412,7 +412,7 @@ class AssistantForegroundService : Service() {
                 }
                 android.util.Log.i("JarvisService", "STT fallback armed — say \"Hey Nayandeep\"")
                 sm.setWakeStatus("ARMED (Google STT fallback) — say \"Hey Nayandeep\"")
-                updateNotification("NDRGPT. online — say Hey Nayandeep")
+                updateNotification("NDRGPT online — say Hey Nayandeep")
                 return
             } catch (t: Throwable) {
                 android.util.Log.e("JarvisService", "STT wake fallback failed: ${t.message}")
@@ -424,7 +424,7 @@ class AssistantForegroundService : Service() {
             "JarvisService",
             "No wake engine available. Use notification Listen button or widget."
         )
-        updateNotification("NDRGPT. online — tap Listen (wake engines offline)")
+        updateNotification("NDRGPT online — tap Listen (wake engines offline)")
         sm.setWakeStatus(
             "No wake engine running" +
                 (openWake?.lastError?.let { " — $it" } ?: "") + ". Tap Listen to talk."
@@ -751,8 +751,8 @@ class AssistantForegroundService : Service() {
     private fun handleUserSpeech(speech: String) {
         // Strip leading wake phrases if user repeated them with the command
         val cleaned = speech
-            .replace(Regex("""^(hey|hi|hello|ok|okay|wake\s*up)\s+jarvis[,.\s]*""", RegexOption.IGNORE_CASE), "")
-            .replace(Regex("""^jarvis[,.\s]+""", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("""^(hey|hi|hello|ok|okay|wake\s*up)\s+(jarvis|nayandeep)[,.\s]*""", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("""^(jarvis|nayandeep)[,.\s]+""", RegexOption.IGNORE_CASE), "")
             .trim()
             .ifBlank { speech.trim() }
 
