@@ -295,10 +295,9 @@ class SettingsActivity : AppCompatActivity() {
         root.addView(sectionCard {
             addView(sectionTitle("Wake Word", R.drawable.ic_mic))
             addView(bodyText(
-                "With wake word ON, NDRGPT keeps a low-power on-device listener armed so " +
-                "\"Hey Nayandeep\" works in the background. The full command mic opens only " +
-                "after the wake word and closes as soon as the reply finishes. With it OFF, " +
-                "the background mic is not used — tap the reactor, widget, or notification " +
+                "The planned wake phrase is \"Hey Nayandeep\". The current on-device model still uses " +
+                "its legacy wake phrase; custom Hey Nayandeep detection will be added in a " +
+                "later wake-word update. Until then, tap the reactor, widget, or notification " +
                 "to talk."
             ))
             lateinit var wakeToggle: Button
@@ -311,7 +310,7 @@ class SettingsActivity : AppCompatActivity() {
                 toast(
                     when {
                         !now -> "Background mic off. Tap to talk."
-                        overlayGranted() -> "Say \"Hey Nayandeep\" to wake me."
+                        overlayGranted() -> "Custom Hey Nayandeep wake detection is planned for a later update."
                         else -> "Wake word on. Enable Siri Wake Overlay below for the floating orb."
                     }
                 )
@@ -358,8 +357,8 @@ class SettingsActivity : AppCompatActivity() {
                 settings.setWakeThreshold(next)
                 sensBtn.text = sensitivityLabel()
                 toast(
-                    if (next >= 0.49f) "Low sensitivity — fewer false wakes, say \"Hey Nayandeep\" clearly."
-                    else "Sensitivity updated. Say \"Hey Nayandeep\" to test."
+                    if (next >= 0.49f) "Low sensitivity saved. Custom Hey Nayandeep wake detection is planned for a later update."
+                    else "Sensitivity updated. Custom Hey Nayandeep wake detection is planned for a later update."
                 )
                 restartWake()
             }
@@ -717,11 +716,9 @@ class SettingsActivity : AppCompatActivity() {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this)
 
     private fun overlayNoteText(): String = if (overlayGranted()) {
-        "\"Hey Nayandeep\" now shows the Siri-style orb over any app while it listens, " +
-            "thinks and replies."
+        "The planned \"Hey Nayandeep\" wake phrase will show the Siri-style orb after its custom model is added."
     } else {
-        "Allow \"Display over other apps\" so the Siri-style orb can appear when you " +
-            "say \"Hey Nayandeep\" outside the app."
+        "Allow \"Display over other apps\" so the Siri-style orb can appear during voice activation."
     }
 
     private fun sensitivityLabel(): String {
