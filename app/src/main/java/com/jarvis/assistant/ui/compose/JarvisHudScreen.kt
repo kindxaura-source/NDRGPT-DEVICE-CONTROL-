@@ -3108,7 +3108,7 @@ private fun SiriAskBar(state: HudState, palette: SiriPalette, onClick: () -> Uni
         ) {
             Icon(
                 painterResource(R.drawable.ic_mic),
-                contentDescription = "Talk to Jarvis",
+                contentDescription = "Talk to NDRGPT",
                 tint = Color.White,
                 modifier = Modifier.size(19.dp)
             )
