@@ -225,7 +225,7 @@ fun PasswordVaultScreen(onBack: () -> Unit) {
 
         Spacer(Modifier.height(16.dp))
         Text(
-            "—  J.A.R.V.I.S  ·  SECURE YOUR DIGITAL LIFE  —",
+            "—  NDRGPT  ·  SECURE YOUR DIGITAL LIFE  —",
             color = JColors.Muted,
             fontSize = 10.sp,
             fontFamily = FontFamily.SansSerif,
