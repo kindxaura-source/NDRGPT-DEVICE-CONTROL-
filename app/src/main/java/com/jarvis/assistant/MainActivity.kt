@@ -24,9 +24,9 @@ import com.jarvis.assistant.brain.BrainState
 import com.jarvis.assistant.security.UnlockHelper
 import com.jarvis.assistant.service.AssistantForegroundService
 import com.jarvis.assistant.ui.HudState
-import com.jarvis.assistant.ui.compose.NDRGPTHudActions
-import com.jarvis.assistant.ui.compose.NDRGPTHudScreen
-import com.jarvis.assistant.ui.compose.NDRGPTHudUiState
+import com.jarvis.assistant.ui.compose.JarvisHudActions
+import com.jarvis.assistant.ui.compose.JarvisHudScreen
+import com.jarvis.assistant.ui.compose.JarvisHudUiState
 import com.jarvis.assistant.util.LocationHelper
 import com.jarvis.assistant.util.NetworkStatusManager
 import com.jarvis.assistant.util.PerformanceMonitor
@@ -55,7 +55,7 @@ class MainActivity : AppCompatActivity(),
 
     private val activityScope = CoroutineScope(Dispatchers.Main)
 
-    private var uiState by mutableStateOf(NDRGPTHudUiState())
+    private var uiState by mutableStateOf(JarvisHudUiState())
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -112,9 +112,9 @@ class MainActivity : AppCompatActivity(),
         settings.getFirstLaunchTime()
 
         setContent {
-            NDRGPTHudScreen(
+            JarvisHudScreen(
                 ui = uiState,
-                actions = NDRGPTHudActions(
+                actions = JarvisHudActions(
                     onTalk = { ensureListening() },
                     onReactorTap = { ensureListening() },
                     onChat = {
