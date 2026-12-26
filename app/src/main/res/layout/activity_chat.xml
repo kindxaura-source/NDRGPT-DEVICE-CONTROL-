@@ -52,7 +52,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="J.A.R.V.I.S · standing by"
+                    android:text="NDRGPT · standing by"
                     android:textColor="#66FFFFFF"
                     android:textSize="11.5sp"
                     android:fontFamily="sans-serif" />
@@ -166,7 +166,7 @@
                 android:layout_weight="1"
                 android:background="@drawable/glass_chip_bg"
                 android:fontFamily="sans-serif"
-                android:hint="Ask JARVIS"
+                android:hint="Ask NDRGPT"
                 android:imeOptions="actionSend"
                 android:inputType="textCapSentences|textMultiLine"
                 android:maxLines="4"

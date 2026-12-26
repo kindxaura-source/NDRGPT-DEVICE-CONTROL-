@@ -261,7 +261,7 @@ class SettingsActivity : AppCompatActivity() {
                     typeface = Typeface.DEFAULT_BOLD
                 })
                 addView(TextView(this@SettingsActivity).apply {
-                    text = "J.A.R.V.I.S · preferences"
+                    text = "NDRGPT · preferences"
                     setTextColor(Color.parseColor("#99FFFFFF"))
                     textSize = 11.5f
                     setPadding(0, 8, 0, 0)
@@ -278,7 +278,7 @@ class SettingsActivity : AppCompatActivity() {
             addView(linkRow(R.drawable.ic_stats, "USAGE STATS", "View system usage and activity") {
                 startActivity(Intent(this@SettingsActivity, StatsActivity::class.java))
             })
-            addView(linkRow(R.drawable.ic_feedback, "SEND FEEDBACK", "Help improve J.A.R.V.I.S") {
+            addView(linkRow(R.drawable.ic_feedback, "SEND FEEDBACK", "Help improve NDRGPT") {
                 startActivity(Intent(this@SettingsActivity, FeedbackActivity::class.java))
             })
             addView(linkRow(R.drawable.ic_feedback, "APP ICON", "Pick any of 51 launcher icons") {
@@ -295,10 +295,9 @@ class SettingsActivity : AppCompatActivity() {
         root.addView(sectionCard {
             addView(sectionTitle("Wake Word", R.drawable.ic_mic))
             addView(bodyText(
-                "With wake word ON, Jarvis keeps a low-power on-device listener armed so " +
-                "\"Hey Jarvis\" works in the background. The full command mic opens only " +
-                "after the wake word and closes as soon as the reply finishes. With it OFF, " +
-                "the background mic is not used — tap the reactor, widget, or notification " +
+                "The planned wake phrase is \"Hey Nayandeep\". The current on-device model still uses " +
+                "its legacy wake phrase; custom Hey Nayandeep detection will be added in a " +
+                "later wake-word update. Until then, tap the reactor, widget, or notification " +
                 "to talk."
             ))
             lateinit var wakeToggle: Button
@@ -311,7 +310,7 @@ class SettingsActivity : AppCompatActivity() {
                 toast(
                     when {
                         !now -> "Background mic off. Tap to talk."
-                        overlayGranted() -> "Say \"Hey Jarvis\" to wake me."
+                        overlayGranted() -> "Custom Hey Nayandeep wake detection is planned for a later update."
                         else -> "Wake word on. Enable Siri Wake Overlay below for the floating orb."
                     }
                 )
@@ -358,8 +357,8 @@ class SettingsActivity : AppCompatActivity() {
                 settings.setWakeThreshold(next)
                 sensBtn.text = sensitivityLabel()
                 toast(
-                    if (next >= 0.49f) "Low sensitivity — fewer false wakes, say \"Hey Jarvis\" clearly."
-                    else "Sensitivity updated. Say \"Hey Jarvis\" to test."
+                    if (next >= 0.49f) "Low sensitivity saved. Custom Hey Nayandeep wake detection is planned for a later update."
+                    else "Sensitivity updated. Custom Hey Nayandeep wake detection is planned for a later update."
                 )
                 restartWake()
             }
@@ -388,7 +387,7 @@ class SettingsActivity : AppCompatActivity() {
 
             val batBtn = hudButton(batteryLabel()) {
                 if (batteryUnrestricted()) {
-                    toast("Battery is already unrestricted for Jarvis.")
+                    toast("Battery is already unrestricted for NDRGPT.")
                 } else {
                     try {
                         startActivity(
@@ -401,7 +400,7 @@ class SettingsActivity : AppCompatActivity() {
                         try {
                             startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
                         } catch (_: Exception) {
-                            toast("Set Jarvis to \"Unrestricted\" in system battery settings.")
+                            toast("Set NDRGPT to \"Unrestricted\" in system battery settings.")
                         }
                     }
                 }
@@ -423,7 +422,7 @@ class SettingsActivity : AppCompatActivity() {
                             )
                         )
                     } catch (_: Exception) {
-                        toast("Allow \"Display over other apps\" for Jarvis in system settings.")
+                        toast("Allow \"Display over other apps\" for NDRGPT in system settings.")
                     }
                 }
             }
@@ -440,7 +439,7 @@ class SettingsActivity : AppCompatActivity() {
             addView(bodyText(
                 "Speech recognition uses the selected language. AUTO works best for " +
                 "Hindi-English mix (\"WhatsApp kholo\", \"call Pita ji\"). If a command " +
-                "isn't recognised, Jarvis automatically retries in the other language."
+                "isn't recognised, NDRGPT automatically retries in the other language."
             ))
             lateinit var languageBtn: Button
             languageBtn = hudButton(languageLabel()) {
@@ -460,12 +459,12 @@ class SettingsActivity : AppCompatActivity() {
                 try {
                     startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
                 } catch (_: Exception) {
-                    toast("Open system Settings → Accessibility → Jarvis.")
+                    toast("Open system Settings → Accessibility → NDRGPT.")
                 }
             })
             addView(bodyText(
-                "Turn on Jarvis under Accessibility. Android otherwise blocks background " +
-                "app launches, which made Jarvis say \"Opening…\" without opening anything. " +
+                "Turn on NDRGPT under Accessibility. Android otherwise blocks background " +
+                "app launches, which made NDRGPT say \"Opening…\" without opening anything. " +
                 "It also powers Recents clearing and WhatsApp auto-send."
             ))
         })
@@ -497,7 +496,7 @@ class SettingsActivity : AppCompatActivity() {
             addView(ttsStatusView)
             addView(hudButton("TEST VOICE") {
                 ttsStatusView.text = "Speaking…"
-                tts.speak("Jarvis voice online, sir.")
+                tts.speak("NDRGPT voice online, sir.")
                 uiScope.launch {
                     delay(1500)
                     ttsStatusView.text = tts.engineStatus()
@@ -717,11 +716,9 @@ class SettingsActivity : AppCompatActivity() {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this)
 
     private fun overlayNoteText(): String = if (overlayGranted()) {
-        "\"Hey Jarvis\" now shows the Siri-style orb over any app while it listens, " +
-            "thinks and replies."
+        "The planned Hey Nayandeep wake phrase will show the Siri-style orb after its custom model is added."
     } else {
-        "Allow \"Display over other apps\" so the Siri-style orb can appear when you " +
-            "say \"Hey Jarvis\" outside the app."
+        "Allow \"Display over other apps\" so the Siri-style orb can appear during voice activation."
     }
 
     private fun sensitivityLabel(): String {

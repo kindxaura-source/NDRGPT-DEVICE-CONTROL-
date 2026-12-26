@@ -51,7 +51,7 @@ fun ClockScreen(onBack: () -> Unit, initialTab: Int = 0) {
                     context,
                     java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY),
                     java.util.Calendar.getInstance().get(java.util.Calendar.MINUTE),
-                    "Jarvis Timer"
+                    "NDRGPT Timer"
                 )
                 // fire immediately via ringtone
                 try {
@@ -84,7 +84,7 @@ fun ClockScreen(onBack: () -> Unit, initialTab: Int = 0) {
             isPm && hour == 12 -> 12
             else -> hour + 12
         }
-        status = JarvisAlarmScheduler.setSystemAlarm(context, hour24, minute, "Jarvis")
+        status = JarvisAlarmScheduler.setSystemAlarm(context, hour24, minute, "NDRGPT")
     }
 
     JarvisScreenBackground {
@@ -140,7 +140,7 @@ fun ClockScreen(onBack: () -> Unit, initialTab: Int = 0) {
                                 isPm && hour == 12 -> 12
                                 else -> hour + 12
                             }
-                            status = JarvisAlarmScheduler.scheduleInApp(context, hour24, minute, "Jarvis")
+                            status = JarvisAlarmScheduler.scheduleInApp(context, hour24, minute, "NDRGPT")
                         },
                         modifier = Modifier.fillMaxWidth()
                     )

@@ -44,7 +44,7 @@ class LockScreenActivity : AppCompatActivity() {
         }
 
         val brand = TextView(this).apply {
-            text = "J.A.R.V.I.S"
+            text = "NDRGPT"
             setTextColor(0xFF00D9FF.toInt())
             textSize = 14f
             setTypeface(Typeface.MONOSPACE)

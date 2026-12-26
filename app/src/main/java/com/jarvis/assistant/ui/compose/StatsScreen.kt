@@ -42,7 +42,7 @@ fun StatsScreen(onBack: () -> Unit) {
         ) {
         JarvisScreenHeader(
             title = "Usage Stats",
-            subtitle = "Your Jarvis activity at a glance",
+            subtitle = "Your NDRGPT activity at a glance",
             onBack = onBack,
             trailing = { JarvisStatusPill("Live", JColors.Cyan) }
         )
@@ -81,11 +81,11 @@ fun StatsScreen(onBack: () -> Unit) {
 
         Spacer(Modifier.height(18.dp))
         Text("APP USAGE", color = JColors.Cyan, fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.SansSerif)
-        Text("Your most used apps (from Jarvis)", color = JColors.CyanSoft, fontSize = 11.sp, fontFamily = FontFamily.SansSerif)
+        Text("Your most used apps (from NDRGPT)", color = JColors.CyanSoft, fontSize = 11.sp, fontFamily = FontFamily.SansSerif)
         Spacer(Modifier.height(10.dp))
 
         val appsText = if (stats.topApps.isEmpty())
-            "Not enough data yet — keep using Jarvis"
+            "Not enough data yet — keep using NDRGPT"
         else stats.topApps.take(3).joinToString(" · ") { "${it.first} (${it.second}x)" }
 
         ListRow("★", "MOST USED APPS", appsText)
@@ -198,11 +198,11 @@ private fun StreakDots(filled: Int) {
 private fun insightText(stats: AutoLearnEngine.UsageStats): String {
     return when {
         stats.totalInteractions == 0 ->
-            "Keep using Jarvis to unlock detailed insights, app stats, and more!"
+            "Keep using NDRGPT to unlock detailed insights, app stats, and more!"
         stats.currentStreak >= 3 ->
             "Solid ${stats.currentStreak}-day streak. You've run ${stats.totalInteractions} commands total."
         stats.topApps.isNotEmpty() ->
-            "Top app via Jarvis: ${stats.topApps.first().first}. ${stats.totalInteractions} commands logged."
+            "Top app via NDRGPT: ${stats.topApps.first().first}. ${stats.totalInteractions} commands logged."
         else ->
             "${stats.totalInteractions} commands across ${stats.daysActive} active days. Keep going."
     }

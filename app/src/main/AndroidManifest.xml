@@ -842,7 +842,7 @@
         <receiver
             android:name=".widget.JarvisWidgetProvider"
             android:exported="true"
-            android:label="J.A.R.V.I.S">
+            android:label="NDRGPT">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -871,7 +871,7 @@
 
         <service
             android:name=".notifications.JarvisNotificationListener"
-            android:label="Jarvis Notification Access"
+            android:label="NDRGPT Notification Access"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
             android:exported="true">
             <intent-filter>

@@ -18,7 +18,7 @@ android {
     namespace = "com.jarvis.assistant"
     compileSdk = 34
 
-    setProperty("archivesBaseName", "jarvis")
+    setProperty("archivesBaseName", "NDRGPT")
 
     defaultConfig {
         applicationId = "com.jarvis.assistant"
@@ -133,6 +133,6 @@ dependencies {
 android.applicationVariants.configureEach {
     outputs.configureEach {
         (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl)
-            .outputFileName = "jarvis.apk"
+            .outputFileName = "NDRGPT.apk"
     }
 }
