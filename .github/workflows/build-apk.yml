@@ -1,4 +1,5 @@
 name: Build APK
+# Trigger a build for the merged NDRGPT branding changes
 
 on:
   push:
