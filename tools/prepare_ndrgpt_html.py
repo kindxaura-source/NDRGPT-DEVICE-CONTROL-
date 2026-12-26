@@ -3,7 +3,6 @@
 from pathlib import Path
 from urllib.request import Request, urlopen
 import re
-import sys
 
 URL = "https://ndrgpt.netlify.app/"
 OUT = Path("app/src/main/assets/ndrgpt_chat.html")
@@ -18,17 +17,15 @@ except Exception as exc:
 if "<html" not in html.lower() or "NDRGPT" not in html:
     raise SystemExit("Downloaded page does not look like the NDRGPT web app.")
 
-# Remove Gemini key rotation values, leaving an empty array for later local setup.
 html, gemini_count = re.subn(
-    r"(const\\s+GEMINI_API_KEYS\\s*=\\s*)\\[[\\s\\S]*?\\](\\s*;)",
-    r"\\1[]\\2",
+    r"(const\s+GEMINI_API_KEYS\s*=\s*)\[[\s\S]*?\](\s*;)",
+    r"\1[]\2",
     html,
     count=1,
 )
-# Remove the NewsData key while retaining its integration and empty placeholder.
 html, news_count = re.subn(
-    r"(const\\s+NEWSDATA_API_KEY\\s*=\\s*)['\"][^'\"]*['\"](\\s*;)",
-    r'\\1""\\2',
+    r"(const\s+NEWSDATA_API_KEY\s*=\s*)['\"][^'\"]*['\"](\s*;)",
+    r'\1""\2',
     html,
     count=1,
 )
@@ -38,8 +35,7 @@ if gemini_count != 1:
 if news_count != 1:
     raise SystemExit("Expected NEWSDATA_API_KEY assignment was not found; refusing to bundle an unverified page.")
 
-# Fail closed if common provider-secret formats remain in the bundled HTML.
-if re.search(r"AQ\\.[A-Za-z0-9_-]{20,}|pub_[A-Za-z0-9]{15,}", html):
+if re.search(r"AQ\.[A-Za-z0-9_-]{20,}|pub_[A-Za-z0-9]{15,}", html):
     raise SystemExit("A provider API key pattern remains in the HTML; refusing to bundle.")
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
