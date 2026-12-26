@@ -716,7 +716,9 @@ class SettingsActivity : AppCompatActivity() {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(this)
 
     private fun overlayNoteText(): String = if (overlayGranted()) {
-        "The planned \"Hey Nayandeep\" wake phrase will show the Siri-style orb after its custom model is added."
+        "The planned Hey Nayandeep wake phrase will show the Siri-style orb after its custom model is added."
+    } else {
+        "Allow \"Display over other apps\" so the Siri-style orb can appear during voice activation."
     } else {
         "Allow \"Display over other apps\" so the Siri-style orb can appear during voice activation."
     }
