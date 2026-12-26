@@ -348,10 +348,9 @@ class AssistantForegroundService : Service() {
             }
             val started = openWake?.start(onWake, sm.getWakeThreshold()) == true
             if (started) {
-                android.util.Log.i("JarvisService", "OpenWakeWord armed — say \"Hey Nayandeep\"")
+                android.util.Log.i("JarvisService", "Legacy OpenWakeWord model armed; custom Hey Nayandeep model pending")
                 sm.setWakeStatus(
-                    "ARMED — say \"Hey Nayandeep\" (since " + wakeStamp() +
-                        ", threshold " + sm.getWakeThreshold() + ")"
+                    "Legacy wake model armed; custom Hey Nayandeep model pending (since " + wakeStamp() + ")"
                 )
                 updateNotification("NDRGPT online — custom Hey Nayandeep wake model pending")
                 return
@@ -363,7 +362,7 @@ class AssistantForegroundService : Service() {
             sm.setWakeStatus("OpenWakeWord error: " + t.javaClass.simpleName)
         }
 
-        // 2) Fallback: Porcupine (needs AccessKey, built-in "NDRGPT")
+        // 2) Fallback: legacy Porcupine keyword model (custom Hey Nayandeep model pending)
         try {
             if (porcupine.isAvailable) {
                 val started = porcupine.start(
@@ -373,8 +372,8 @@ class AssistantForegroundService : Service() {
                     }
                 )
                 if (started) {
-                    android.util.Log.i("JarvisService", "Porcupine armed — say \"NDRGPT\"")
-                    sm.setWakeStatus("ARMED (Porcupine) — say \"NDRGPT\" since " + wakeStamp())
+                    android.util.Log.i("JarvisService", "Legacy Porcupine model armed; custom Hey Nayandeep model pending")
+                    sm.setWakeStatus("Legacy Porcupine model armed; custom Hey Nayandeep model pending")
                     updateNotification("NDRGPT online — custom Hey Nayandeep wake model pending")
                     return
                 }
