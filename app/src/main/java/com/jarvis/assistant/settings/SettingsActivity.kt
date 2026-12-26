@@ -719,8 +719,6 @@ class SettingsActivity : AppCompatActivity() {
         "The planned Hey Nayandeep wake phrase will show the Siri-style orb after its custom model is added."
     } else {
         "Allow \"Display over other apps\" so the Siri-style orb can appear during voice activation."
-    } else {
-        "Allow \"Display over other apps\" so the Siri-style orb can appear during voice activation."
     }
 
     private fun sensitivityLabel(): String {
