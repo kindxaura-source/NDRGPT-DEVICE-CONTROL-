@@ -308,7 +308,7 @@ private fun HubHeader(subtitle: String) {
                 letterSpacing = 2.sp
             )
             Text(
-                "Just A Rether Very Intelligent System",
+                "",
                 color = CyanDim,
                 fontSize = 9.sp,
                 fontFamily = FontFamily.Monospace
@@ -1018,7 +1018,7 @@ private fun JarvisAiHeader(onSettings: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    "JARVIS AI",
+                    "NDRGPT AI",
                     color = NavyBlue,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
@@ -1205,7 +1205,7 @@ private fun OnlineStatusBar(label: String, detail: String) {
     ) {
         Column {
             Text(
-                "JARVIS ONLINE",
+                "NDRGPT ONLINE",
                 color = NavyBlue,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
@@ -2358,7 +2358,7 @@ private fun ResponseBar(text: String) {
         Spacer(Modifier.width(6.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                "▸ JARVIS RESPONSE",
+                "▸ NDRGPT RESPONSE",
                 color = AmberDim,
                 fontSize = 6.sp,
                 fontFamily = FontFamily.Monospace,
@@ -2784,7 +2784,7 @@ private fun SiriOrb(state: HudState, onClick: () -> Unit, modifier: Modifier = M
         modifier
             .scale(pressScale)
             .clip(CircleShape)
-            .semantics { contentDescription = "Talk to JARVIS" }
+            .semantics { contentDescription = "Talk to NDRGPT" }
             .clickable(
                 interactionSource = interaction,
                 indication = null,
@@ -3002,7 +3002,7 @@ private fun SiriModulesSheet(
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        "Everything JARVIS can do",
+                        "Everything NDRGPT can do",
                         color = Color.White.copy(alpha = 0.55f),
                         fontSize = 12.sp,
                         fontFamily = FontFamily.SansSerif
@@ -3095,7 +3095,7 @@ private fun SiriAskBar(state: HudState, palette: SiriPalette, onClick: () -> Uni
                 )
             )
             .border(1.dp, Color.White.copy(alpha = 0.14f), shape)
-            .clickable(role = Role.Button, onClickLabel = "Ask JARVIS", onClick = onClick)
+            .clickable(role = Role.Button, onClickLabel = "Ask NDRGPT", onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -3119,7 +3119,7 @@ private fun SiriAskBar(state: HudState, palette: SiriPalette, onClick: () -> Uni
                 HudState.LISTENING -> "Listening…"
                 HudState.THINKING, HudState.EXECUTING -> "Thinking…"
                 HudState.SPEAKING -> "Speaking…"
-                else -> "Ask JARVIS"
+                else -> "Ask NDRGPT"
             },
             color = Color.White.copy(alpha = 0.86f),
             fontSize = 15.sp,
