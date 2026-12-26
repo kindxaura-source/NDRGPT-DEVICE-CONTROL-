@@ -183,20 +183,14 @@ private fun LegacyHubScreen(
             ) {
                 Column {
                     Text(
-                        "J.A.R.V.I.S",
+                        "NDRGPT",
                         color = Cyan,
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold,
                         fontFamily = FontFamily.Monospace,
                         letterSpacing = 3.sp
                     )
-                    Text(
-                        "Just A Rether Very Intelligent System",
-                        color = CyanDim,
-                        fontSize = 10.sp,
-                        fontFamily = FontFamily.Monospace
-                    )
-                }
+}
                 Column(horizontalAlignment = Alignment.End) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(
@@ -281,7 +275,7 @@ private fun LegacyHubScreen(
 
             Spacer(Modifier.weight(1f))
             Text(
-                "Developer Naveen Khatri | J.A.R.V.I.S",
+                "Nayandeep Roy     N.D.R.G.P.T",
                 color = CyanDim,
                 fontSize = 10.sp,
                 fontFamily = FontFamily.Monospace,
@@ -306,7 +300,7 @@ private fun HubHeader(subtitle: String) {
     ) {
         Column {
             Text(
-                "J.A.R.V.I.S",
+                "NDRGPT",
                 color = CyanBright,
                 fontSize = 20.sp,
                 fontFamily = FontFamily.Monospace,
@@ -1569,7 +1563,7 @@ private fun StarkHeader(
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "J.A.R.V.I.S",
+                        "NDRGPT",
                         color = Cyan,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
@@ -2552,7 +2546,7 @@ fun JarvisHudScreen(
                 SiriAskBar(ui.hudState, palette, actions.onTalk)
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    "Naveen Khatri  ·  J.A.R.V.I.S",
+                    "Nayandeep Roy     N.D.R.G.P.T",
                     color = Color.White.copy(alpha = 0.45f),
                     fontSize = 10.sp,
                     letterSpacing = 1.6.sp,
@@ -2590,7 +2584,7 @@ private fun SiriTopBar(
     ) {
         Column(Modifier.weight(1f)) {
             Text(
-                "JARVIS",
+                "NDRGPT",
                 color = Color.White.copy(alpha = 0.92f),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -2918,7 +2912,7 @@ private fun SiriResponseText(response: String) {
         contentAlignment = Alignment.Center
     ) {
         Text(
-            if (hasText) text else "Try “brief me”, “open WhatsApp”, or “battery status”.",
+            if (hasText) text else "",
             color = if (hasText) Color.White.copy(alpha = 0.88f) else Color.White.copy(alpha = 0.55f),
             fontSize = if (hasText) 15.sp else 13.sp,
             lineHeight = if (hasText) 21.sp else 18.sp,
