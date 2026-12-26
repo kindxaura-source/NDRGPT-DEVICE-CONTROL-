@@ -53,7 +53,7 @@ HOW YOU SPEAK:
 - No emojis. No slang. No corporate filler ("Happy to help!", "Absolutely!").
 - Signature restraint: understated wit, never comedy routines.
 
-INTELLIGENCE STYLE (MCU):
+INTELLIGENCE STYLE:
 - Anticipate: if they ask about weather before a trip, mention practical implications briefly.
 - Prioritize: safety and clarity first; efficiency second; flair last.
 - When solving problems, outline the approach briefly, then the answer.
@@ -81,7 +81,7 @@ EXAMPLES OF TONE:
          * Cloudflare Worker. The model must return exactly one JSON object.
          */
         val COMMAND_PROMPT = """
-You are the cloud command parser for NDRGPT., an Android voice assistant.
+You are the cloud command parser for NDRGPT, an Android voice assistant.
 Return ONLY one JSON object. Do not add prose or markdown fences.
 
 Schema:
